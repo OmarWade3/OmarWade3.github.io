@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Omer Haydar | Software Engineer</title>
-  <meta name="description" content="Omer Haydar is a software engineering student at UTM working on backend services, web applications and machine learning. Projects in Go, Vue, React and Python.">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="description" content="Omer Haydar is a software engineering student at UTM building backend services, web applications and machine learning systems in Go, Python, Vue and React.">
+  <meta name="theme-color" content="#f5f1ea">
   <link rel="canonical" href="https://omarwade3.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://omarwade3.github.io/assets/profile.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -28,7 +28,6 @@
     "affiliation": { "@type": "CollegeOrUniversity", "name": "Universiti Teknologi Malaysia" },
     "sameAs": [
       "https://github.com/OmarWade3",
-      "https://www.linkedin.com/in/omar-haydar-49128b220",
       "https://arxiv.org/abs/2210.17092"
     ]
   }
@@ -37,245 +36,253 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead">
-    <div class="masthead-text">
-      <h1>Omer Haydar</h1>
-      <p class="lede">Software engineering student at Universiti Teknologi Malaysia. I build backend services and web applications, and I have a background in machine learning research.</p>
-      <p class="where">Johor, Malaysia</p>
-      <ul class="contact">
-        <li><a href="mailto:omer.2002.hayder@gmail.com">omer.2002.hayder@gmail.com</a></li>
-        <li><a href="https://github.com/OmarWade3">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/omar-haydar-49128b220">LinkedIn</a></li>
-        <li><a href="https://arxiv.org/abs/2210.17092">arXiv</a></li>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Omer Haydar</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
       </ul>
     </div>
-    <img class="portrait" src="assets/profile.jpg" width="380" height="475" alt="Portrait of Omer Haydar">
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Software engineering student · Johor, Malaysia</p>
+        <h1>I build backend services and web apps that hold up when people use them.</h1>
+        <p class="lede">I'm Omer Haydar, a third-year student at Universiti Teknologi Malaysia. I work mostly in Go and Python, I have a machine learning research background, and I like explaining how things work to other people.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="mailto:omer.2002.hayder@gmail.com">Email me</a>
+          <a class="btn" href="https://github.com/OmarWade3">GitHub</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="assets/profile.jpg" width="380" height="475" alt="Portrait of Omer Haydar">
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="stats">
+        <div><dt>CGPA</dt><dd>3.92</dd></div>
+        <div><dt>Lectures and workshops taught</dt><dd>30+</dd></div>
+        <div><dt>Conference participants reached</dt><dd>350+</dd></div>
+        <div><dt>Research paper</dt><dd>arXiv</dd></div>
+      </dl>
+    </div>
   </header>
 
   <main id="main">
 
-    <section class="block" aria-labelledby="about-h">
-      <h2 id="about-h">About</h2>
-      <div class="content">
-        <p>I am a third-year Software Engineering student at UTM with a CGPA of 3.92. Most of my backend work is in Go. For coursework I have also built with Vue, React and PHP, and I have shipped a payment flow and a test pipeline on a team project.</p>
-        <p>From 2022 to 2025 I worked as an AI researcher at MARC, which led to a paper on arXiv. In 2026 I taught and mentored students as Head of Education at A2SV and led the AI department of UTM's AIROST club. Explaining my decisions to other people is a large part of that work, and I try to bring the same habit to code review and design discussions.</p>
+    <section class="section" id="projects" aria-labelledby="projects-h">
+      <div class="wrap">
+        <p class="kicker">Selected work</p>
+        <h2 id="projects-h">Projects</h2>
+
+        <div class="cards">
+
+          <article class="card c-blue">
+            <div class="card-top">
+              <p class="tag">Backend · Team of three</p>
+              <h3>Financial Management System</h3>
+            </div>
+            <p>A REST API for budgets, expenses and cash requests, with an approval workflow between employees and a finance team. Built in the A2SV Remote Education Program.</p>
+            <p class="mine"><strong>My part:</strong> the cash request feature, from submission through approval, rejection and disbursement.</p>
+            <ul class="points">
+              <li>Five Clean Architecture layers. The domain owns the interfaces, so use cases are tested with mocks and no database.</li>
+              <li>Status changes match the expected current status in MongoDB, so two officers approving the same request cannot both succeed.</li>
+              <li>Disbursement deducts from the linked budget first. If the status update then fails, the deduction is reversed.</li>
+              <li>Receipt analysis with Gemini sits behind an interface, so it can be swapped or mocked.</li>
+              <li>Tests at controller, use case and domain level, and every endpoint documented in Swagger.</li>
+            </ul>
+            <p class="reflect"><strong>What I'd change:</strong> split the work by layer rather than by feature. Splitting by feature left teammates waiting on shared patterns that weren't finished.</p>
+            <ul class="chips"><li>Go</li><li>Gin</li><li>MongoDB</li><li>JWT</li><li>Docker Compose</li><li>Swagger</li></ul>
+            <p class="card-links"><a href="https://github.com/OmarWade3/FMS-Backend">Source code</a></p>
+          </article>
+
+          <article class="card c-orange">
+            <div class="card-top">
+              <p class="tag">Full stack · Team of two</p>
+              <h3>CampusEats</h3>
+            </div>
+            <p>A campus food ordering platform. Students browse vendors, pay in advance and track pickup, vendors manage live orders, and admins moderate.</p>
+            <p class="mine"><strong>My part:</strong> built together with my teammate. I set up Docker and the CI/CD pipeline, built the Stripe payment flow, and worked on features across the stack.</p>
+            <ul class="points">
+              <li>An order is created only after the backend confirms the payment status, amount and currency with Stripe, so the browser cannot mark an order as paid.</li>
+              <li>The PHP backend ships as a Docker image. PHPUnit and Vitest run in GitHub Actions on every push and pull request.</li>
+              <li>We compared polling and sockets for order notifications and chose five-second polling for simplicity and stable deployment, accepting a few seconds of delay.</li>
+            </ul>
+            <p class="reflect"><strong>Note on the commit history:</strong> we pair-programmed and often pushed from each other's machines, so commits don't reflect who built what.</p>
+            <ul class="chips"><li>Vue 3</li><li>Pinia</li><li>PHP Slim 4</li><li>MySQL</li><li>Stripe</li><li>Docker</li><li>GitHub Actions</li></ul>
+            <p class="card-links"><a href="https://github.com/Moayed8728/CampusEats">Source code</a><a href="https://campus-eats-ashy.vercel.app">Live demo</a></p>
+          </article>
+
+          <article class="card c-green">
+            <div class="card-top">
+              <p class="tag">Front end · Team lead</p>
+              <h3>UniPulse</h3>
+            </div>
+            <p>A progressive web app that gathers campus club events into one personalised feed. This first phase is a front-end prototype on mock data. The backend comes next semester.</p>
+            <p class="mine"><strong>My part:</strong> led a team of three and built the platform subsystem: analytics dashboard, notification centre and preferences, club health view, assistant chat interface and admin moderation pages.</p>
+            <ul class="points">
+              <li>The assistant replies and recommendations are scripted placeholders for now. Real services replace them in the next phase.</li>
+            </ul>
+            <ul class="chips"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Recharts</li><li>React Router</li></ul>
+            <p class="card-links"><a href="https://github.com/OmarWade3/UniPulse">Source code</a></p>
+          </article>
+
+          <article class="card c-purple">
+            <div class="card-top">
+              <p class="tag">Machine learning · AIROST</p>
+              <h3>Inventory counting with computer vision</h3>
+            </div>
+            <p>A desktop app that counts lab hardware from a webcam and keeps a persistent inventory.</p>
+            <ul class="points">
+              <li>YOLOv8 trained on a custom set of 1,697 images across six component classes, reaching 95.9% mAP and 96.7% precision.</li>
+              <li>Frames go to a hosted inference endpoint from a background thread with async HTTP, so the interface stays responsive.</li>
+              <li>Detections are matched between frames by intersection over union, so an item held in view is counted once.</li>
+              <li>Check-in and check-out update quantities in SQLite.</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>YOLOv8</li><li>Roboflow</li><li>httpx</li><li>SQLite</li><li>Tkinter</li></ul>
+            <p class="card-links"><a href="https://github.com/OmarWade3/Airost-Internship">Source code</a></p>
+          </article>
+
+        </div>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="projects-h">
-      <h2 id="projects-h">Projects</h2>
-      <div class="content">
+    <section class="section tint" id="experience" aria-labelledby="exp-h">
+      <div class="wrap">
+        <p class="kicker">Where I've worked and led</p>
+        <h2 id="exp-h">Experience</h2>
 
-        <article class="project">
-          <h3>Financial Management System, backend API</h3>
-          <p class="context">Team of three, A2SV Remote Education Program</p>
-          <p>A REST API for budgets, expenses and cash requests, with an approval workflow between employees and a finance team.</p>
-          <dl class="facts">
-            <dt>My part</dt>
-            <dd>The cash request feature: submit, approve, reject and disburse.</dd>
-            <dt>Decisions</dt>
-            <dd>
-              <ul>
-                <li>Five layers (delivery, use cases, repositories, domain, infrastructure). The domain layer owns the interfaces, so use cases are tested with mocks and no database.</li>
-                <li>Status changes use an expected-status match in MongoDB, so two officers approving the same request at once cannot both succeed.</li>
-                <li>Disbursement deducts from the linked budget and then updates the request. If the second step fails, the first is reversed.</li>
-                <li>Receipt analysis with Gemini sits behind a domain interface, so it can be replaced or mocked.</li>
-              </ul>
-            </dd>
-            <dt>Testing and docs</dt>
-            <dd>Tests at controller, use case and domain level. Every endpoint is documented in Swagger.</dd>
-            <dt>What I would change</dt>
-            <dd>Divide the work by architectural layer instead of by feature. Splitting by feature left one teammate waiting on shared patterns I had not finished.</dd>
-            <dt>Stack</dt>
-            <dd>Go, Gin, MongoDB, JWT, Docker Compose, testify, Swagger</dd>
-          </dl>
-          <ul class="links">
-            <li><a href="https://github.com/OmarWade3/FMS-Backend">Source code</a></li>
-          </ul>
-        </article>
-
-        <article class="project">
-          <h3>CampusEats, campus food ordering</h3>
-          <p class="context">University team project, deployed on Vercel</p>
-          <p>Students browse vendors, pay in advance and track pickup. Vendors manage live orders and admins moderate the platform.</p>
-          <dl class="facts">
-            <dt>My part</dt>
-            <dd>The Stripe sandbox payment flow, and the automated tests with their CI workflow.</dd>
-            <dt>Decisions</dt>
-            <dd>
-              <ul>
-                <li>An order is created only after the backend has checked the payment status, amount and currency with Stripe, so the browser cannot mark an order as paid.</li>
-                <li>Backend tests (PHPUnit) and frontend tests (Vitest) run in GitHub Actions on every push and pull request.</li>
-                <li>The team compared polling and sockets for order notifications and kept polling every five seconds for simplicity and stable deployment. The cost is up to five seconds of delay and repeated requests.</li>
-              </ul>
-            </dd>
-            <dt>Stack</dt>
-            <dd>Vue 3, Pinia, Vite, PHP (Slim 4), MySQL, JWT, Stripe, Gemini, GitHub Actions</dd>
-          </dl>
-          <ul class="links">
-            <li><a href="https://github.com/Moayed8728/CampusEats">Source code</a></li>
-            <li><a href="https://campus-eats-ashy.vercel.app">Live demo</a></li>
-          </ul>
-        </article>
-
-        <article class="project">
-          <h3>UniPulse, campus events platform</h3>
-          <p class="context">Team lead, team of three, Application Development Project I</p>
-          <p>A progressive web app that gathers club events into one personalised feed. This first phase is a front-end prototype running on mock data. A backend comes in the next phase.</p>
-          <dl class="facts">
-            <dt>My part</dt>
-            <dd>Led the team. Built the platform subsystem: analytics dashboard, notification centre and preferences, club health score view, assistant chat interface and admin moderation pages.</dd>
-            <dt>Honest status</dt>
-            <dd>The assistant replies and recommendations are scripted placeholders for now. Replacing them with real services is part of the next phase.</dd>
-            <dt>Stack</dt>
-            <dd>React, Vite, Tailwind CSS, Recharts, React Router</dd>
-          </dl>
-          <ul class="links">
-            <li><a href="https://github.com/OmarWade3/UniPulse">Source code</a></li>
-          </ul>
-        </article>
-
-        <article class="project">
-          <h3>Inventory counting with computer vision</h3>
-          <p class="context">AIROST Club, UTM</p>
-          <p>A desktop application that counts lab hardware from a webcam and keeps a persistent inventory.</p>
-          <dl class="facts">
-            <dt>Model</dt>
-            <dd>YOLOv8 trained on a custom set of 1,697 images across six component classes. On the test split it reached 95.9% mAP and 96.7% precision.</dd>
-            <dt>Decisions</dt>
-            <dd>
-              <ul>
-                <li>Frames go to a hosted inference endpoint from a background thread using async HTTP, so the interface stays responsive.</li>
-                <li>Detections are matched between frames by intersection over union, so an item held in view is counted once.</li>
-                <li>Check-in and check-out update item quantities stored in SQLite.</li>
-              </ul>
-            </dd>
-            <dt>Stack</dt>
-            <dd>Python, YOLOv8, Roboflow, OpenCV, httpx, SQLite, Tkinter</dd>
-          </dl>
-          <ul class="links">
-            <li><a href="https://github.com/OmarWade3/Airost-Internship">Source code</a></li>
-          </ul>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="exp-h">
-      <h2 id="exp-h">Experience</h2>
-      <div class="content">
-
-        <article class="entry">
-          <div class="entry-head">
-            <h3>Head of Education Intern, A2SV</h3>
+        <ol class="timeline">
+          <li>
             <p class="when">Jan to Apr 2026</p>
-          </div>
-          <p>Member of the lecture squad. I delivered 7 lectures and led more than 10 lecture rehearsals for other education heads. I mentored groups of 6 to 24 students, and my group was the top performer in the weekly contests.</p>
-        </article>
-
-        <article class="entry">
-          <div class="entry-head">
-            <h3>Head of AI Department, AIROST Club, UTM</h3>
+            <h3>Head of Education Intern, A2SV</h3>
+            <p>Member of the lecture squad. I delivered 7 lectures and led more than 10 rehearsals for other education heads. I mentored groups of 6 to 24 students, and my group was the top performer in the weekly contests.</p>
+          </li>
+          <li>
             <p class="when">Oct 2025 to Mar 2026</p>
-          </div>
-          <p>Wrote the problem statements, guidelines and constraints for the internship projects given to new members, interviewed candidates and evaluated their work. Before that, from Sept 2024, I was on the club's ML team, where I built the inventory project above and co-taught a CNN workshop to more than 25 attendees with two teammates.</p>
-        </article>
-
-        <article class="entry">
-          <div class="entry-head">
-            <h3>Content Team Co-coordinator, IndabaX Sudan</h3>
+            <h3>Head of AI Department, AIROST Club, UTM</h3>
+            <p>Wrote problem statements, guidelines and constraints for the internship projects given to new members, interviewed candidates and evaluated their work. Before that, from September 2024, I was on the club's ML team, where I built the inventory project above and co-taught a CNN workshop to more than 25 attendees.</p>
+          </li>
+          <li>
             <p class="when">2025</p>
-          </div>
-          <p>Planned the structure of a five-day online conference with a content team of ten, prepared workshop material and wrote the topic list the speaker team used to invite guests. I delivered the computer vision workshop with a co-presenter, and I introduced a speaker on short notice when the scheduled host lost their connection.</p>
-        </article>
-
-        <article class="entry">
-          <div class="entry-head">
-            <h3>AI Researcher, MARC</h3>
+            <h3>Content Team Co-coordinator, IndabaX Sudan</h3>
+            <p>Planned a five-day online conference for more than 350 participants with a content team of ten. Prepared workshop material, wrote the topic list the speaker team used to invite guests, delivered the computer vision workshop with a co-presenter, and introduced a speaker on short notice when the scheduled host lost their connection.</p>
+          </li>
+          <li>
             <p class="when">Feb 2022 to Feb 2025</p>
-          </div>
-          <p>Completed eight projects. Designed and trained an LSTM model for epidemic spread forecasting that matched the client's mathematical models within two weeks, and built reusable training and evaluation pipelines in Python with scikit-learn and PyTorch.</p>
-        </article>
-
+            <h3>AI Researcher, MARC</h3>
+            <p>Completed eight projects. Designed and trained an LSTM model for epidemic spread forecasting that matched the client's mathematical models within two weeks, and built reusable training and evaluation pipelines in Python with scikit-learn and PyTorch.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="research-h">
-      <h2 id="research-h">Research and competitions</h2>
-      <div class="content">
-        <article class="entry">
-          <div class="entry-head">
-            <h3><a href="https://arxiv.org/abs/2210.17092">Confidence-Nets: A Step Towards Better Prediction Intervals for Regression Neural Networks on Small Datasets</a></h3>
-            <p class="when">arXiv, 2022</p>
-          </div>
-          <p>A method for estimating confidence in the predictions of regression neural networks trained on small datasets.</p>
+    <section class="section" id="research" aria-labelledby="research-h">
+      <div class="wrap">
+        <p class="kicker">Published work</p>
+        <h2 id="research-h">Research</h2>
+        <article class="paper">
+          <p class="when">arXiv · October 2022</p>
+          <h3><a href="https://arxiv.org/abs/2210.17092">Confidence-Nets: A Step Towards Better Prediction Intervals for Regression Neural Networks on Small Datasets</a></h3>
+          <p>I proposed a method for estimating how confident a regression neural network is in its predictions when it is trained on small datasets.</p>
         </article>
-        <ul class="plain">
-          <li>First place of 67, IndabaX Sudan 2021 machine learning hackathon (Zindi)</li>
-          <li>First place of 51, IndabaX Sudan 2022 fraud detection hackathon (Zindi)</li>
-          <li>Team mentor for Sudan at the FIRST Global Challenge 2020, ranked 25th of 174 countries</li>
+      </div>
+    </section>
+
+    <section class="section tint" id="achievements" aria-labelledby="ach-h">
+      <div class="wrap">
+        <p class="kicker">Competitions</p>
+        <h2 id="ach-h">Achievements</h2>
+        <ul class="awards">
+          <li>
+            <p class="rank">1st</p>
+            <h3>IndabaX Sudan machine learning hackathon</h3>
+            <p>Out of 67 participants, Zindi, 2021</p>
+          </li>
+          <li>
+            <p class="rank">1st</p>
+            <h3>IndabaX Sudan fraud detection hackathon</h3>
+            <p>Out of 51 participants, Zindi, 2022</p>
+          </li>
+          <li>
+            <p class="rank">25th</p>
+            <h3>FIRST Global Challenge</h3>
+            <p>Out of 174 countries, as Sudan's team mentor, 2020</p>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="edu-h">
-      <h2 id="edu-h">Education</h2>
-      <div class="content">
-        <article class="entry">
-          <div class="entry-head">
-            <h3>BSc Software Engineering, Universiti Teknologi Malaysia</h3>
-            <p class="when">2024 to 2028</p>
+    <section class="section" id="skills" aria-labelledby="skills-h">
+      <div class="wrap">
+        <p class="kicker">What I work with</p>
+        <h2 id="skills-h">Skills</h2>
+        <div class="skill-grid">
+          <div>
+            <h3>Languages</h3>
+            <ul class="chips"><li>Go</li><li>Python</li><li>JavaScript</li><li>PHP</li><li>SQL</li></ul>
           </div>
-          <p>CGPA 3.92. Current semester: ubiquitous computing, cognitive computing and a special topics course.</p>
-        </article>
-        <article class="entry">
-          <div class="entry-head">
-            <h3>A2SV Remote Education Program</h3>
-            <p class="when">Jan 2025 to Jan 2026</p>
+          <div>
+            <h3>Backend</h3>
+            <ul class="chips"><li>REST APIs</li><li>Gin</li><li>JWT auth</li><li>Clean Architecture</li><li>MongoDB</li><li>MySQL</li><li>SQLite</li></ul>
           </div>
-          <p>Training in data structures, algorithms and backend engineering, followed by the Head of Education role above.</p>
-        </article>
+          <div>
+            <h3>Front end</h3>
+            <ul class="chips"><li>Vue 3</li><li>React</li><li>Pinia</li><li>Tailwind CSS</li></ul>
+          </div>
+          <div>
+            <h3>Tooling</h3>
+            <ul class="chips"><li>Git</li><li>GitHub Actions</li><li>Docker</li><li>testify</li><li>PHPUnit</li><li>Vitest</li><li>Swagger</li></ul>
+          </div>
+          <div>
+            <h3>Machine learning</h3>
+            <ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>YOLOv8</li><li>LSTM</li><li>CNN</li><li>NumPy</li><li>Pandas</li></ul>
+          </div>
+          <div>
+            <h3>Also skilled in</h3>
+            <ul class="chips"><li>Power BI</li><li>Tableau</li><li>Alteryx Core certified</li><li>Google Data Analytics certificate</li></ul>
+          </div>
+          <div>
+            <h3>Learning now</h3>
+            <ul class="chips"><li>AWS</li></ul>
+          </div>
+        </div>
+
+        <h3 class="sub">How I work</h3>
+        <div class="soft">
+          <div><h4>Leading</h4><p>I've led teams in three settings: a course project, a club department and a lecture squad.</p></div>
+          <div><h4>Teaching</h4><p>Over thirty lectures, rehearsals and workshops across A2SV, AIROST and IndabaX.</p></div>
+          <div><h4>Learning fast</h4><p>I picked up Go, Vue and PHP inside project deadlines and shipped with them.</p></div>
+          <div><h4>Explaining trade-offs</h4><p>I write down why we chose one approach over another, and what it costs.</p></div>
+        </div>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="skills-h">
-      <h2 id="skills-h">Skills</h2>
-      <div class="content">
-        <dl class="skills">
-          <dt>Languages</dt>
-          <dd>Go, Python, JavaScript, PHP, SQL</dd>
-          <dt>Backend</dt>
-          <dd>REST API design, Gin, JWT authentication, Clean Architecture, MongoDB, MySQL, SQLite</dd>
-          <dt>Front end</dt>
-          <dd>Vue 3, React, Pinia, Tailwind CSS</dd>
-          <dt>Tooling</dt>
-          <dd>Git, GitHub Actions, Docker Compose, testify, PHPUnit, Vitest, Swagger</dd>
-          <dt>Machine learning</dt>
-          <dd>PyTorch, TensorFlow, scikit-learn, YOLOv8, LSTM, CNN, NumPy, Pandas</dd>
-          <dt>Data analysis</dt>
-          <dd>Power BI, Tableau, Alteryx (Core certified), Google Data Analytics certificate</dd>
-          <dt>Learning now</dt>
-          <dd>AWS</dd>
-        </dl>
-        <ul class="plain how">
-          <li><strong>Leading:</strong> led teams in three settings, a course project team, a club department and a lecture squad.</li>
-          <li><strong>Teaching:</strong> over thirty sessions and lectures across A2SV, AIROST and IndabaX.</li>
-          <li><strong>Learning fast:</strong> picked up Go, Vue and PHP inside project timelines.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
-      <div class="content">
-        <p>The best way to reach me is by email at <a href="mailto:omer.2002.hayder@gmail.com">omer.2002.hayder@gmail.com</a>. I am also on <a href="https://www.linkedin.com/in/omar-haydar-49128b220">LinkedIn</a> and <a href="https://github.com/OmarWade3">GitHub</a>.</p>
+    <section class="section contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">Let's talk</h2>
+        <p>The best way to reach me is email. I read everything and reply quickly.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:omer.2002.hayder@gmail.com">omer.2002.hayder@gmail.com</a>
+          <a class="btn" href="https://github.com/OmarWade3">GitHub</a>
+          <a class="btn" href="https://arxiv.org/abs/2210.17092">arXiv paper</a>
+        </div>
       </div>
     </section>
 
   </main>
 
   <footer class="foot">
-    <p>&copy; 2026 Omer Haydar</p>
+    <div class="wrap">
+      <p>&copy; 2026 Omer Haydar</p>
+    </div>
   </footer>
 </body>
 </html>
