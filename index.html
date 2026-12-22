@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Omer Haydar | Software Engineer</title>
-  <meta name="description" content="Omer Haydar is a software engineering student at UTM building backend services, web applications and machine learning systems in Go, Python, Vue and React.">
+  <meta name="description" content="Omer Haydar is a software engineering student at UTM. He builds backend services and web applications in Go, Python, Vue and React, and researches language model interpretability.">
   <meta name="theme-color" content="#f5f1ea">
   <link rel="canonical" href="https://omarwade3.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -40,9 +40,9 @@
     <div class="wrap nav-inner">
       <a class="brand" href="#top">Omer Haydar</a>
       <ul>
+        <li><a href="#research">Research</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#research">Research</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a class="nav-cta" href="#contact">Contact</a></li>
       </ul>
@@ -52,11 +52,12 @@
   <header class="hero" id="top">
     <div class="wrap hero-inner">
       <div class="hero-text">
-        <p class="eyebrow">Software engineering student · Johor, Malaysia</p>
-        <h1>I build backend services and web apps that hold up when people use them.</h1>
-        <p class="lede">I'm Omer Haydar, a third-year student at Universiti Teknologi Malaysia. I work mostly in Go and Python, I have a machine learning research background, and I like explaining how things work to other people.</p>
+        <p class="eyebrow">Software engineer student @UTM · Johor, Malaysia</p>
+        <h1>Software engineer and AI researcher.</h1>
+        <p class="lede">I'm Omer Haydar. I write full-stack applications, and I research what happens inside language models. In both, I care about whether a result holds up when you test it properly.</p>
         <div class="actions">
-          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn primary" href="#research">See my research</a>
+          <a class="btn" href="#projects">Projects</a>
           <a class="btn" href="mailto:omer.2002.hayder@gmail.com">Email me</a>
           <a class="btn" href="https://github.com/OmarWade3">GitHub</a>
         </div>
@@ -70,12 +71,66 @@
         <div><dt>CGPA</dt><dd>3.92</dd></div>
         <div><dt>Lectures and workshops taught</dt><dd>30+</dd></div>
         <div><dt>Conference participants reached</dt><dd>350+</dd></div>
-        <div><dt>Research paper</dt><dd>arXiv</dd></div>
+        <div><dt>Models studied in my research</dt><dd>5</dd></div>
       </dl>
     </div>
   </header>
 
   <main id="main">
+
+    <section class="section tint" id="research" aria-labelledby="research-h">
+      <div class="wrap">
+        <p class="kicker">Interpretability</p>
+        <h2 id="research-h">Research</h2>
+
+        <article class="card c-purple wide">
+          <div class="card-top">
+            <p class="tag">Ongoing · Solo project · Results are preliminary</p>
+            <h3>Deception Neurons</h3>
+          </div>
+          <p>Can a small set of MLP neurons detect and control lying in language models, and do they still work outside the setting where they were found? Here a "lie" means a wrong answer stated plainly on a question the model is known to answer correctly. I do not claim anything about intent.</p>
+          <p class="mine"><strong>Method:</strong> sparse L1 probes trained on instructed lies about facts the model knows, then tested on unseen questions and unseen prompt templates. Pass and fail criteria were fixed before every run and never changed afterwards. Controls: layer-matched random neurons, uncertainty baselines, copy-control tests and question-clustered confidence intervals.</p>
+          <div class="two">
+            <div>
+              <h4>What I found so far</h4>
+              <ul class="points">
+                <li>2 to 9 neurons per model separate instructed lies from honest answers with AUROC of at least 0.997 on held-out data, in every model.</li>
+                <li>Ablating them lowered instructed lying by about 7 to 14 points beyond random neurons in 4 of 6 runs, and narrowly missed in the Qwen-14B run.</li>
+                <li>There is no general "deception neuron": they did not detect incentive-driven lies in any model.</li>
+                <li>Transfer to commitment lies failed in most models. An apparent success in Mistral-Nemo was explained by a copy-from-context control. Only the 14B model passed every commitment test, in a single run.</li>
+                <li>An 8-bit check barely changed behaviour or detection, so the 14B result may reflect model size.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>What I'm doing next</h4>
+              <ul class="points">
+                <li>Replicate the 14B result on a new seed.</li>
+                <li>Test which individual neurons matter.</li>
+                <li>Add more models.</li>
+                <li>Hand-check the AI-generated labels.</li>
+              </ul>
+              <h4>Models</h4>
+              <p>Llama-3.1-8B, Mistral-7B, Mistral-Nemo-12B, Qwen2.5-7B and Qwen2.5-14B (8-bit), plus an 8-bit check on Qwen-7B. Everything runs on free Kaggle GPUs.</p>
+            </div>
+          </div>
+          <ul class="chips"><li>Activation extraction</li><li>Sparse probing</li><li>Causal ablation and amplification</li><li>Controls and baselines</li><li>Multi-model pipeline</li><li>8-bit quantization</li><li>Python</li></ul>
+          <p class="reflect">Code and write-up are not public yet. Email me if you would like to see them.</p>
+        </article>
+
+        <div class="research-more">
+          <article class="paper">
+            <p class="when">Training</p>
+            <h3>ARENA curriculum</h3>
+            <p>I completed all chapters of the ARENA alignment and interpretability curriculum before starting this project.</p>
+          </article>
+          <article class="paper">
+            <p class="when">arXiv · October 2022</p>
+            <h3><a href="https://arxiv.org/abs/2210.17092">Confidence-Nets: A Step Towards Better Prediction Intervals for Regression Neural Networks on Small Datasets</a></h3>
+            <p>I proposed a method for estimating how confident a regression neural network is in its predictions when it is trained on small datasets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="projects" aria-labelledby="projects-h">
       <div class="wrap">
@@ -184,19 +239,7 @@
       </div>
     </section>
 
-    <section class="section" id="research" aria-labelledby="research-h">
-      <div class="wrap">
-        <p class="kicker">Published work</p>
-        <h2 id="research-h">Research</h2>
-        <article class="paper">
-          <p class="when">arXiv · October 2022</p>
-          <h3><a href="https://arxiv.org/abs/2210.17092">Confidence-Nets: A Step Towards Better Prediction Intervals for Regression Neural Networks on Small Datasets</a></h3>
-          <p>I proposed a method for estimating how confident a regression neural network is in its predictions when it is trained on small datasets.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section tint" id="achievements" aria-labelledby="ach-h">
+    <section class="section" id="achievements" aria-labelledby="ach-h">
       <div class="wrap">
         <p class="kicker">Competitions</p>
         <h2 id="ach-h">Achievements</h2>
@@ -230,7 +273,7 @@
       </div>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="skills-h">
+    <section class="section tint" id="skills" aria-labelledby="skills-h">
       <div class="wrap">
         <p class="kicker">What I work with</p>
         <h2 id="skills-h">Skills</h2>
@@ -253,7 +296,7 @@
           </div>
           <div>
             <h3>Machine learning</h3>
-            <ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>YOLOv8</li><li>LSTM</li><li>CNN</li><li>NumPy</li><li>Pandas</li></ul>
+            <ul class="chips"><li>PyTorch</li><li>Interpretability</li><li>Activation probing</li><li>Causal interventions</li><li>TensorFlow</li><li>scikit-learn</li><li>YOLOv8</li><li>LSTM</li><li>CNN</li><li>NumPy</li><li>Pandas</li></ul>
           </div>
           <div>
             <h3>Also skilled in</h3>
